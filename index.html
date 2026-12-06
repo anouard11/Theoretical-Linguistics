@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEFINING LANGUAGE — Academic Presentation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins for high-legibility projector typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#121318',
+                            900: '#191b22',
+                            850: '#21242d',
+                            800: '#2a2e39',
+                        },
+                        crimson: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #121318;
+            user-select: none;
+        }
+
+        /* 16:9 Classroom Projector Stage */
+        #stage-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #2a1219 0%, #121318 65%);
+            padding: 0.65rem;
+        }
+
+        #slide-frame {
+            width: 100%;
+            max-width: 1740px;
+            aspect-ratio: 16 / 9;
+            max-height: calc(100vh - 5.1rem);
+            position: relative;
+            border-radius: 1.25rem;
+            box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        /* Slide Transitions */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(36px);
+            transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.38s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .slide.prev-exit {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-36px);
+            z-index: 5;
+        }
+
+        /* Arabic RTL Text Rendering */
+        .arabic-text {
+            direction: rtl;
+            unicode-bidi: isolate;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        /* Projector-Scale Fluid Typography Utilities */
+        .h1-cover {
+            font-size: clamp(3.2rem, 5.8vw, 6.2rem);
+            line-height: 1.03;
+        }
+        .h2-slide {
+            font-size: clamp(1.9rem, 2.8vw, 3.1rem);
+            line-height: 1.15;
+        }
+        .h3-card {
+            font-size: clamp(1.45rem, 2vw, 2.15rem);
+            line-height: 1.2;
+        }
+        .text-def {
+            font-size: clamp(1.25rem, 1.75vw, 1.95rem);
+            line-height: 1.38;
+        }
+        .text-body {
+            font-size: clamp(1.15rem, 1.55vw, 1.72rem);
+            line-height: 1.38;
+        }
+        .text-table {
+            font-size: clamp(1.15rem, 1.5vw, 1.65rem);
+            line-height: 1.32;
+        }
+    </style>
+</head>
+<body class="font-sans text-charcoal-950 antialiased">
+
+    <div id="stage-wrapper">
+        <!-- =================================================================
+             16:9 PRESENTATION VIEWPORT (17 SLIDES)
+             ================================================================= -->
+        <main id="slide-frame" aria-live="polite">
+
+            <!-- =============================================================
+                 SLIDE 1: COVER PAGE
+                 ============================================================= -->
+            <section class="slide active bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-[#330d17] text-white p-8 md:p-12 justify-between" data-title="Slide 1: Cover Page">
+                <!-- Top Program & Module Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-crimson-600 text-white text-2xl shadow-md">
+                            <i class="fa-solid fa-language"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm uppercase tracking-widest text-crimson-400 font-extrabold">Master's Program</p>
+                            <p class="text-base sm:text-xl font-bold text-white leading-tight">Advanced Theoretical Linguistics and Its Computational Dimensions</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2 text-right">
+                        <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Module</p>
+                        <p class="text-base sm:text-lg font-extrabold text-white">Introduction to Theoretical Linguistics</p>
+                    </div>
+                </div>
+
+                <!-- Center Title & Subtle Linguistic Visual Motifs -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson-600/25 border border-crimson-500/40 text-crimson-200 text-base sm:text-lg font-bold">
+                            <i class="fa-solid fa-sparkles text-amber-400"></i>
+                            <span>Theoretical Linguistics Lecture</span>
+                        </div>
+                        <h1 class="font-display h1-cover font-black tracking-tight text-white uppercase">
+                            DEFINING <span class="text-crimson-500">LANGUAGE</span>
+                        </h1>
+                        <p class="text-def text-slate-200 max-w-3xl font-medium">
+                            System of Conventional Symbols, Theoretical Perspectives, Modes of Expression, Communication, and Defining Properties
+                        </p>
+                    </div>
+
+                    <!-- Right Visual Motif Panel: Speech, Writing, Sign & Structure -->
+                    <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-microphone-lines text-3xl text-crimson-400 mb-2"></i>
+                            <span class="font-bold text-lg">Speech</span>
+                            <span class="text-xs text-slate-300 mt-0.5">Phonetic &amp; Spoken</span>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-pen-nib text-3xl text-amber-400 mb-2"></i>
+                            <span class="font-bold text-lg">Writing</span>
+                            <span class="text-xs text-slate-300 mt-0.5">Scripts &amp; Orthography</span>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-hands-asl-interpreting text-3xl text-amber-400 mb-2"></i>
+                            <span class="font-bold text-lg">Signing</span>
+                            <span class="text-xs text-slate-300 mt-0.5">Visual-Spatial</span>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-diagram-project text-3xl text-crimson-400 mb-2"></i>
+                            <span class="font-bold text-lg">Structure</span>
+                            <span class="text-xs text-slate-300 mt-0.5">Rules &amp; Meaning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Academic Presenter & Supervisor Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/15 pt-4">
+                    <div class="bg-white/10 border-l-4 border-crimson-500 rounded-xl px-5 py-3 flex items-center gap-4">
+                        <i class="fa-solid fa-user-graduate text-2xl text-crimson-400"></i>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-300 font-bold block">Presented by</span>
+                            <span class="text-xl md:text-2xl font-extrabold text-white">Anouar Dyane</span>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 border-l-4 border-amber-400 rounded-xl px-5 py-3 flex items-center gap-4">
+                        <i class="fa-solid fa-chalkboard-user text-2xl text-amber-400"></i>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-300 font-bold block">Supervised by</span>
+                            <span class="text-xl md:text-2xl font-extrabold text-white">Dr. Sanaa AMINE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 2: WHAT IS LANGUAGE?
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 2: What Is Language?">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 01 &bull; Core Definition &amp; Structure</span>
+                    <h2 class="font-display h2-slide font-extrabold text-charcoal-950">What Is Language?</h2>
+                </header>
+
+                <!-- Prominent Core Definition -->
+                <div class="bg-charcoal-900 text-white rounded-2xl p-5 md:p-6 border-l-8 border-crimson-600 shadow-md my-2">
+                    <p class="text-def font-bold leading-snug">
+                        &ldquo;Language is a structured system of conventional symbols and rules that humans use to express thoughts and communicate meaning.&rdquo;
+                    </p>
+                </div>
+
+                <!-- 4 Components + Central Idea -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 my-1">
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-xs">
+                        <span class="w-10 h-10 rounded-lg bg-crimson-100 text-crimson-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-volume-high"></i></span>
+                        <span class="text-lg md:text-xl font-extrabold text-charcoal-950">Sounds or signs</span>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-xs">
+                        <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-font"></i></span>
+                        <span class="text-lg md:text-xl font-extrabold text-charcoal-950">Words</span>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-xs">
+                        <span class="w-10 h-10 rounded-lg bg-crimson-100 text-crimson-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-gears"></i></span>
+                        <span class="text-lg md:text-xl font-extrabold text-charcoal-950">Grammar</span>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-xs">
+                        <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-lightbulb"></i></span>
+                        <span class="text-lg md:text-xl font-extrabold text-charcoal-950">Meaning</span>
+                    </div>
+                </div>
+
+                <div class="bg-crimson-50 border-2 border-crimson-200 rounded-xl px-5 py-2.5 text-center">
+                    <p class="text-lg md:text-2xl font-extrabold text-crimson-900">
+                        Central Idea: Language is not just a collection of words; it is an organized system.
+                    </p>
+                </div>
+
+                <!-- Two Visual Comparisons: English vs. Arabic -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-1">
+                    <!-- Example 1: Word Order -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 md:p-5 shadow-xs flex flex-col justify-between">
+                        <h3 class="text-lg md:text-xl font-extrabold text-charcoal-950 mb-2 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-charcoal-900 text-white text-sm">Example 1</span>
+                            <span>Word Order</span>
+                        </h3>
+                        <div class="space-y-2.5 text-base md:text-lg">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <p class="font-bold text-charcoal-900">English generally follows <span class="text-crimson-700 font-extrabold">Subject–Verb–Object (SVO)</span>.</p>
+                                <div class="mt-1.5 flex flex-wrap gap-1.5 font-extrabold text-sm md:text-base">
+                                    <span class="px-2.5 py-1 rounded bg-crimson-600 text-white">Ali (S)</span>
+                                    <span class="px-2.5 py-1 rounded bg-charcoal-900 text-white">eats (V)</span>
+                                    <span class="px-2.5 py-1 rounded bg-amber-500 text-white">an apple (O)</span>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+                                <p class="font-bold text-charcoal-900">Arabic allows different word orders, including <span class="text-amber-800 font-extrabold">Verb–Subject–Object (VSO)</span>.</p>
+                                <div class="mt-1.5 flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold uppercase text-amber-900">Example:</span>
+                                    <span class="arabic-text text-2xl md:text-3xl font-extrabold text-charcoal-950 bg-white px-4 py-1 rounded-lg border border-amber-300">أكل علي تفاحة.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example 2: Gender Agreement -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 md:p-5 shadow-xs flex flex-col justify-between">
+                        <h3 class="text-lg md:text-xl font-extrabold text-charcoal-950 mb-2 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-crimson-700 text-white text-sm">Example 2</span>
+                            <span>Gender Agreement</span>
+                        </h3>
+                        <div class="space-y-3 text-base md:text-lg my-auto">
+                            <div class="bg-crimson-50/60 border border-crimson-200 rounded-xl p-3.5">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-700 block mb-1">Arabic Contrast</span>
+                                <p class="font-bold text-charcoal-950">
+                                    In Arabic, <span class="text-crimson-700 font-extrabold">verbs, adjectives, and other words</span> may change according to grammatical gender.
+                                </p>
+                            </div>
+                            <div class="bg-slate-100 border border-slate-300 rounded-xl p-3.5">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-charcoal-800 block mb-1">English Contrast</span>
+                                <p class="font-bold text-charcoal-950">
+                                    In English, <span class="text-charcoal-900 underline decoration-crimson-500 decoration-2 font-extrabold">adjectives generally do not change</span> according to gender.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 3: HOW HAVE LINGUISTS DEFINED LANGUAGE? — SAUSSURE (1916)
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 3: Saussure (1916)">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">2. How Have Linguists Defined Language? &bull; Four Linguists' Perspectives on Language</span>
+                            <h2 class="font-display h2-slide font-extrabold text-charcoal-950">1. Ferdinand de Saussure (1916)</h2>
+                        </div>
+                        <span class="hidden sm:inline-block bg-crimson-600 text-white px-4 py-1.5 rounded-xl font-extrabold text-lg">Linguist 1 of 4</span>
+                    </div>
+                </header>
+
+                <!-- Dedicated Full-Slide Card for Saussure -->
+                <div class="my-auto bg-white rounded-3xl border-t-8 border-crimson-600 border-x-2 border-b-2 border-slate-200 p-7 md:p-9 shadow-md flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-800 font-extrabold text-xl md:text-2xl mb-4">
+                            <i class="fa-solid fa-signs-post text-crimson-600"></i>
+                            <span>Language as a System of Signs</span>
+                        </div>
+                        <p class="text-2xl md:text-3xl leading-snug text-charcoal-950 font-semibold">
+                            Language is a <span class="text-crimson-700 font-extrabold">socially shared system of signs</span> that connects linguistic forms with meanings.
+                        </p>
+                    </div>
+
+                    <!-- Visual Diagram + Exact Example -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-100 border border-slate-200 rounded-2xl p-5">
+                        <div class="lg:col-span-5 flex items-center justify-around bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+                            <div class="text-center">
+                                <span class="text-xs font-extrabold uppercase text-slate-500 block">Linguistic Forms</span>
+                                <span class="text-2xl font-extrabold text-crimson-700">tree / arbre</span>
+                            </div>
+                            <div class="text-crimson-600 text-3xl font-black"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="text-center">
+                                <span class="text-xs font-extrabold uppercase text-slate-500 block">Meaning / Concept</span>
+                                <span class="text-2xl font-extrabold text-charcoal-900"><i class="fa-solid fa-tree text-emerald-700 mr-1"></i> Tree</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <span class="text-sm uppercase tracking-wider font-extrabold text-crimson-700 block mb-1">Example</span>
+                            <p class="text-def text-charcoal-900 font-medium">
+                                The English word <strong>tree</strong> represents the concept of a tree, just as <strong>arbre</strong> does in French.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 4: HOW HAVE LINGUISTS DEFINED LANGUAGE? — SAPIR (1921)
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 4: Sapir (1921)">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">2. How Have Linguists Defined Language? &bull; Four Linguists' Perspectives on Language</span>
+                            <h2 class="font-display h2-slide font-extrabold text-charcoal-950">2. Edward Sapir (1921)</h2>
+                        </div>
+                        <span class="hidden sm:inline-block bg-charcoal-900 text-white px-4 py-1.5 rounded-xl font-extrabold text-lg">Linguist 2 of 4</span>
+                    </div>
+                </header>
+
+                <!-- Dedicated Full-Slide Card for Sapir -->
+                <div class="my-auto bg-white rounded-3xl border-t-8 border-charcoal-900 border-x-2 border-b-2 border-slate-200 p-7 md:p-9 shadow-md flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-charcoal-900 font-extrabold text-xl md:text-2xl mb-4">
+                            <i class="fa-solid fa-brain text-crimson-600"></i>
+                            <span>Language as a Human Symbolic System</span>
+                        </div>
+                        <p class="text-2xl md:text-3xl leading-snug text-charcoal-950 font-semibold">
+                            Language is a human system in which we use <span class="text-crimson-700 font-extrabold">agreed-upon symbols (words)</span> to express our thoughts, feelings, and desires. We <span class="underline decoration-crimson-500 decoration-3">learn these symbols</span> rather than producing them naturally by instinct.
+                        </p>
+                    </div>
+
+                    <!-- Visual Diagram + Exact Example -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-amber-50 border border-amber-200 rounded-2xl p-5">
+                        <div class="lg:col-span-5 flex items-center justify-around bg-white rounded-xl p-4 border border-amber-200 shadow-xs">
+                            <div class="text-center">
+                                <i class="fa-solid fa-face-smile-beam text-3xl text-amber-500 mb-1"></i>
+                                <span class="text-sm font-extrabold uppercase text-slate-600 block">Feeling</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-2xl text-crimson-600"></i>
+                            <div class="text-center">
+                                <span class="px-4 py-1.5 rounded-lg bg-charcoal-900 text-white font-extrabold text-2xl">"happy"</span>
+                                <span class="text-xs font-extrabold uppercase text-slate-500 block mt-1">Learned Symbol</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <span class="text-sm uppercase tracking-wider font-extrabold text-amber-900 block mb-1">Example</span>
+                            <p class="text-def text-charcoal-900 font-medium">
+                                When we feel happy, we use the word <strong>happy</strong> to communicate that feeling to others.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 5: HOW HAVE LINGUISTS DEFINED LANGUAGE? — BLOOMFIELD (1933)
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 5: Bloomfield (1933)">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">2. How Have Linguists Defined Language? &bull; Four Linguists' Perspectives on Language</span>
+                            <h2 class="font-display h2-slide font-extrabold text-charcoal-950">3. Leonard Bloomfield (1933)</h2>
+                        </div>
+                        <span class="hidden sm:inline-block bg-amber-600 text-white px-4 py-1.5 rounded-xl font-extrabold text-lg">Linguist 3 of 4</span>
+                    </div>
+                </header>
+
+                <!-- Dedicated Full-Slide Card for Bloomfield -->
+                <div class="my-auto bg-white rounded-3xl border-t-8 border-amber-600 border-x-2 border-b-2 border-slate-200 p-7 md:p-9 shadow-md flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xl md:text-2xl mb-4">
+                            <i class="fa-solid fa-wave-square text-amber-600"></i>
+                            <span>Language as a System of Speech</span>
+                        </div>
+                        <p class="text-2xl md:text-3xl leading-snug text-charcoal-950 font-semibold">
+                            Language can be studied through <span class="text-amber-800 font-extrabold">observable speech sounds, linguistic forms</span>, and their associated meanings.
+                        </p>
+                    </div>
+
+                    <!-- Visual Diagram + Exact Example -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-100 border border-slate-200 rounded-2xl p-5">
+                        <div class="lg:col-span-5 flex items-center justify-center gap-4 bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
+                            <span class="px-4 py-2 rounded-xl bg-crimson-50 border-2 border-crimson-500 font-extrabold text-2xl text-charcoal-950"><span class="text-crimson-600">/k/</span>at &rarr; cat</span>
+                            <span class="font-black text-slate-400 text-2xl">&ne;</span>
+                            <span class="px-4 py-2 rounded-xl bg-amber-50 border-2 border-amber-500 font-extrabold text-2xl text-charcoal-950"><span class="text-amber-700">/b/</span>at &rarr; bat</span>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <span class="text-sm uppercase tracking-wider font-extrabold text-amber-800 block mb-1">Example</span>
+                            <p class="text-def text-charcoal-900 font-medium">
+                                The words <strong>cat</strong> and <strong>bat</strong> differ by one sound, but have different meanings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 6: HOW HAVE LINGUISTS DEFINED LANGUAGE? — CHOMSKY (1957)
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 6: Chomsky (1957)">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">2. How Have Linguists Defined Language? &bull; Four Linguists' Perspectives on Language</span>
+                            <h2 class="font-display h2-slide font-extrabold text-charcoal-950">4. Noam Chomsky (1957)</h2>
+                        </div>
+                        <span class="hidden sm:inline-block bg-crimson-700 text-white px-4 py-1.5 rounded-xl font-extrabold text-lg">Linguist 4 of 4</span>
+                    </div>
+                </header>
+
+                <!-- Dedicated Full-Slide Card for Chomsky -->
+                <div class="my-auto bg-charcoal-900 text-white rounded-3xl border-t-8 border-crimson-500 p-7 md:p-9 shadow-lg flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-crimson-500/20 border border-crimson-400/40 text-crimson-300 font-extrabold text-xl md:text-2xl mb-4">
+                            <i class="fa-solid fa-code-branch text-crimson-400"></i>
+                            <span>Language as a Generative System</span>
+                        </div>
+                        <p class="text-2xl md:text-3xl leading-snug text-white font-semibold">
+                            Language is a <span class="text-crimson-400 font-extrabold">system of grammatical rules</span> that enables humans to produce and understand an <span class="text-amber-300 font-extrabold">unlimited number of sentences</span>.
+                        </p>
+                    </div>
+
+                    <!-- Visual Diagram + Exact Example -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-charcoal-800 border border-white/15 rounded-2xl p-5">
+                        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-charcoal-950 rounded-xl p-4 border border-white/10 text-center">
+                            <span class="text-lg font-extrabold text-slate-200">Limited Words + Grammatical Rules</span>
+                            <i class="fa-solid fa-arrow-down text-crimson-400 text-xl my-1.5"></i>
+                            <span class="text-xl font-black text-amber-300">&infin; Unlimited New Sentences</span>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <span class="text-sm uppercase tracking-wider font-extrabold text-amber-300 block mb-1">Example</span>
+                            <p class="text-def text-slate-100 font-medium">
+                                Using a limited number of words and grammatical rules, we can create countless new sentences that we have never heard before.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 7: FOUR LINGUISTS — SUMMARY
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 7: Four Linguists — Summary">
+                <header class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
+                    <div>
+                        <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 02 &bull; Comparative Synthesis</span>
+                        <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Four Linguists — Summary</h2>
+                    </div>
+                    <span class="hidden sm:inline-block bg-charcoal-900 text-white px-4 py-1.5 rounded-xl font-bold text-lg">Key Perspectives</span>
+                </header>
+
+                <!-- Large-Font Comparison Table -->
+                <div class="my-auto bg-white rounded-2xl border-2 border-charcoal-900 shadow-md overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal-900 text-white">
+                                <th class="py-5 px-7 text-2xl md:text-3xl font-display font-extrabold border-r border-white/15 w-5/12 text-crimson-400">
+                                    <i class="fa-solid fa-user-tie mr-2"></i> Linguist
+                                </th>
+                                <th class="py-5 px-7 text-2xl md:text-3xl font-display font-extrabold w-7/12 text-amber-300">
+                                    <i class="fa-solid fa-compass mr-2"></i> Main Perspective
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y-2 divide-slate-200 text-table">
+                            <tr class="hover:bg-crimson-50/40 transition">
+                                <td class="py-5 px-7 font-extrabold text-charcoal-950 border-r-2 border-slate-200 bg-slate-50">
+                                    Ferdinand de Saussure
+                                </td>
+                                <td class="py-5 px-7 font-bold text-crimson-800">
+                                    Language as a system of signs
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-crimson-50/40 transition">
+                                <td class="py-5 px-7 font-extrabold text-charcoal-950 border-r-2 border-slate-200 bg-slate-50">
+                                    Edward Sapir
+                                </td>
+                                <td class="py-5 px-7 font-bold text-charcoal-900">
+                                    Language as a symbolic system
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-crimson-50/40 transition">
+                                <td class="py-5 px-7 font-extrabold text-charcoal-950 border-r-2 border-slate-200 bg-slate-50">
+                                    Leonard Bloomfield
+                                </td>
+                                <td class="py-5 px-7 font-bold text-amber-800">
+                                    Language as observable speech structures
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-crimson-50/40 transition">
+                                <td class="py-5 px-7 font-extrabold text-charcoal-950 border-r-2 border-slate-200 bg-slate-50">
+                                    Noam Chomsky
+                                </td>
+                                <td class="py-5 px-7 font-bold text-crimson-700">
+                                    Language as a generative system
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="h-2"></div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 8: DIFFERENT FORMS AND MODES OF LANGUAGE
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 8: Forms and Modes of Language">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 03 &bull; Modalities</span>
+                    <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Different Forms and Modes of Language</h2>
+                    <p class="text-body text-slate-700 font-semibold mt-1">
+                        Language can be expressed through three main forms.
+                    </p>
+                </header>
+
+                <!-- 3 Large Visual Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto py-2">
+                    <!-- 1. Spoken Language -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-crimson-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-crimson-100 text-crimson-700 flex items-center justify-center text-3xl mb-4">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <h3 class="h3-card font-extrabold text-charcoal-950 mb-3">1. Spoken Language</h3>
+                            <p class="text-body text-charcoal-800">
+                                <strong class="text-crimson-700">Definition:</strong> Language expressed through speech sounds and heard through the ears.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-crimson-50 border border-crimson-200 rounded-xl p-4">
+                            <span class="text-xs uppercase tracking-wider font-extrabold text-crimson-700 block mb-1">Example</span>
+                            <p class="text-body font-bold text-charcoal-900">Two people having a conversation.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Written Language -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-charcoal-900 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-slate-200 text-charcoal-900 flex items-center justify-center text-3xl mb-4">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <h3 class="h3-card font-extrabold text-charcoal-950 mb-3">2. Written Language</h3>
+                            <p class="text-body text-charcoal-800">
+                                <strong class="text-charcoal-950">Definition:</strong> Language expressed through written symbols, letters, and characters.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-slate-100 border border-slate-300 rounded-xl p-4">
+                            <span class="text-xs uppercase tracking-wider font-extrabold text-charcoal-700 block mb-1">Example</span>
+                            <p class="text-body font-bold text-charcoal-900">Writing an email or reading a book.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Signed Language -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-amber-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mb-4">
+                                <i class="fa-solid fa-hands-asl-interpreting"></i>
+                            </div>
+                            <h3 class="h3-card font-extrabold text-charcoal-950 mb-3">3. Signed Language</h3>
+                            <p class="text-body text-charcoal-800">
+                                <strong class="text-amber-800">Definition:</strong> Language expressed through organized hand movements, facial expressions, and body movements.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-amber-50 border border-amber-200 rounded-xl p-4">
+                            <span class="text-xs uppercase tracking-wider font-extrabold text-amber-800 block mb-1">Example</span>
+                            <p class="text-body font-bold text-charcoal-900">Two deaf people communicating using Moroccan Sign Language.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 9: LANGUAGE VS. COMMUNICATION
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 9: Language vs. Communication">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 04 &bull; Conceptual Distinction</span>
+                    <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Language vs. Communication</h2>
+                </header>
+
+                <!-- Two Contrasting Definition Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto py-2">
+                    <!-- Communication -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-300 p-7 shadow-sm flex flex-col justify-center">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-charcoal-900 text-white flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <h3 class="h3-card font-extrabold text-charcoal-950">Communication</h3>
+                        </div>
+                        <p class="text-def text-charcoal-800 font-medium">
+                            The process of exchanging information, thoughts, or feelings through different signals or channels.
+                        </p>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="bg-charcoal-900 text-white rounded-2xl border-2 border-crimson-600 p-7 shadow-md flex flex-col justify-center">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-crimson-600 text-white flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                            <h3 class="h3-card font-extrabold text-crimson-400">Language</h3>
+                        </div>
+                        <p class="text-def text-slate-100 font-medium">
+                            A structured system of symbols and rules used to express meaning and communicate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Emphasized Bottom Banner -->
+                <div class="bg-crimson-700 text-white rounded-2xl p-6 flex items-center justify-center gap-4 text-center shadow-md">
+                    <i class="fa-solid fa-scale-unbalanced text-3xl text-amber-300 shrink-0"></i>
+                    <p class="text-def font-extrabold">
+                        The two concepts are related, but they are not identical.
+                    </p>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 10: MAIN DIFFERENCES BETWEEN LANGUAGE AND COMMUNICATION
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 10: Main Differences Table">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 04 &bull; Side-by-Side Comparison</span>
+                    <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Main Differences Between Language and Communication</h2>
+                </header>
+
+                <!-- Large Readable Comparison Table -->
+                <div class="my-auto bg-white rounded-2xl border-2 border-charcoal-900 shadow-md overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="py-5 px-7 bg-crimson-700 text-white text-2xl md:text-3xl font-display font-extrabold border-r-2 border-white/20 w-1/2">
+                                    <i class="fa-solid fa-sitemap mr-2"></i> Language
+                                </th>
+                                <th class="py-5 px-7 bg-charcoal-900 text-white text-2xl md:text-3xl font-display font-extrabold w-1/2">
+                                    <i class="fa-solid fa-tower-broadcast mr-2 text-amber-400"></i> Communication
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y-2 divide-slate-200 text-table">
+                            <tr>
+                                <td class="py-5 px-7 font-bold text-charcoal-950 bg-crimson-50/40 border-r-2 border-slate-200">
+                                    A structured symbolic system
+                                </td>
+                                <td class="py-5 px-7 font-semibold text-charcoal-800">
+                                    A broader process of exchanging information
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 px-7 font-bold text-charcoal-950 bg-crimson-50/40 border-r-2 border-slate-200">
+                                    Follows linguistic rules and grammar
+                                </td>
+                                <td class="py-5 px-7 font-semibold text-charcoal-800">
+                                    Does not necessarily require grammar
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 px-7 font-bold text-charcoal-950 bg-crimson-50/40 border-r-2 border-slate-200">
+                                    Expresses complex and abstract ideas
+                                </td>
+                                <td class="py-5 px-7 font-semibold text-charcoal-800">
+                                    Can communicate simple signals or messages
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 px-7 font-bold text-charcoal-950 bg-crimson-50/40 border-r-2 border-slate-200">
+                                    Includes spoken, written, and signed languages
+                                </td>
+                                <td class="py-5 px-7 font-semibold text-charcoal-800">
+                                    Includes gestures, sounds, signals, and language
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="h-1"></div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 11: REAL-LIFE EXAMPLES
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 11: Real-Life Examples">
+                <header class="border-b-2 border-slate-200 pb-3">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 04 &bull; Applied Context</span>
+                    <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Language and Communication in Everyday Life</h2>
+                </header>
+
+                <!-- 3 Real-Life Examples + Subset Venn Diagram -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
+                    <!-- Left 8 Cols: 3 Examples -->
+                    <div class="lg:col-span-8 flex flex-col justify-between gap-3.5">
+                        <!-- Example 1: Traffic Light -->
+                        <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 md:p-5 flex items-center gap-5 shadow-xs">
+                            <div class="w-16 h-16 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-3xl shrink-0 shadow-sm">
+                                <i class="fa-solid fa-traffic-light"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Example 1: Traffic Light</span>
+                                <p class="text-body font-bold text-charcoal-950">A red traffic light communicates that drivers must stop.</p>
+                            </div>
+                        </div>
+
+                        <!-- Example 2: Mother and Child -->
+                        <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 md:p-5 flex items-center gap-5 shadow-xs">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-sm">
+                                <i class="fa-solid fa-face-grimace"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Example 2: Mother and Child</span>
+                                <p class="text-body font-bold text-charcoal-950">A mother raising her eyebrows can warn her child without speaking.</p>
+                            </div>
+                        </div>
+
+                        <!-- Example 3: Two Speakers -->
+                        <div class="bg-white rounded-2xl border-2 border-crimson-300 p-4 md:p-5 flex items-center gap-5 shadow-xs">
+                            <div class="w-16 h-16 rounded-2xl bg-charcoal-900 text-crimson-400 flex items-center justify-center text-3xl shrink-0 shadow-sm">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-700">Example 3: Two Speakers</span>
+                                <p class="text-body font-bold text-charcoal-950">Two people speaking Arabic use language to communicate.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 4 Cols: Concentric Visual Diagram -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-slate-200 p-5 flex flex-col items-center justify-center text-center shadow-xs">
+                        <div class="w-full max-w-[260px] aspect-square rounded-full bg-charcoal-900 text-white p-5 flex flex-col items-center justify-between shadow-inner">
+                            <span class="text-base md:text-lg font-extrabold uppercase tracking-wide text-amber-300 mt-1">Communication</span>
+                            <div class="w-36 h-36 rounded-full bg-crimson-600 border-4 border-white flex flex-col items-center justify-center p-2 shadow-lg">
+                                <i class="fa-solid fa-language text-2xl mb-1"></i>
+                                <span class="text-lg md:text-xl font-extrabold leading-tight">Language</span>
+                            </div>
+                            <span class="text-xs text-slate-300 font-semibold mb-1">Signals &bull; Gestures &bull; Symbols</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prominent Central Idea at Bottom -->
+                <div class="bg-charcoal-950 text-white border-l-8 border-crimson-600 rounded-2xl p-5 text-center shadow-md">
+                    <p class="text-def font-extrabold">
+                        &ldquo;Language is one means of communication, but not all communication involves language.&rdquo;
+                    </p>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 12: THE DEFINING PROPERTIES OF HUMAN LANGUAGE (OVERVIEW)
+                 ============================================================= -->
+            <section class="slide bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-[#300d15] text-white p-7 md:p-10 justify-between" data-title="Slide 12: Seven Defining Properties">
+                <header class="border-b border-white/15 pb-4">
+                    <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-400">Section 05 &bull; Final Theoretical Section</span>
+                    <h2 class="font-display h2-slide font-extrabold text-white mt-0.5">The Defining Properties of Human Language</h2>
+                    <p class="text-body text-slate-200 mt-2">
+                        Human language has several distinctive properties that help us understand how it works and how humans use it. There are <span class="text-amber-300 font-extrabold">seven properties</span> covered in this presentation:
+                    </p>
+                </header>
+
+                <!-- 7 Numbered Overview Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto py-3">
+                    <div class="bg-white/10 border-l-8 border-crimson-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-crimson-400">1</span>
+                        <span class="h3-card font-extrabold text-white">Arbitrariness</span>
+                    </div>
+                    <div class="bg-white/10 border-l-8 border-amber-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-amber-400">2</span>
+                        <span class="h3-card font-extrabold text-white">Productivity</span>
+                    </div>
+                    <div class="bg-white/10 border-l-8 border-crimson-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-crimson-400">3</span>
+                        <span class="h3-card font-extrabold text-white">Displacement</span>
+                    </div>
+                    <div class="bg-white/10 border-l-8 border-amber-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-amber-400">4</span>
+                        <span class="h3-card font-extrabold text-white">Duality of Patterning</span>
+                    </div>
+                    <div class="bg-white/10 border-l-8 border-amber-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-amber-400">5</span>
+                        <span class="h3-card font-extrabold text-white">Cultural Transmission</span>
+                    </div>
+                    <div class="bg-white/10 border-l-8 border-crimson-500 rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-crimson-400">6</span>
+                        <span class="h3-card font-extrabold text-white">Semanticity</span>
+                    </div>
+                    <div class="sm:col-span-2 bg-crimson-700/80 border-l-8 border-white rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-3xl font-display font-black text-amber-300">7</span>
+                        <span class="h3-card font-extrabold text-white">Discreteness</span>
+                    </div>
+                </div>
+
+                <div class="h-1"></div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 13: ARBITRARINESS, PRODUCTIVITY AND DISPLACEMENT
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-7 md:p-10 justify-between" data-title="Slide 13: Properties 1 – 3">
+                <header class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
+                    <div>
+                        <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 05 &bull; Properties 1 – 3</span>
+                        <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Arbitrariness, Productivity &amp; Displacement</h2>
+                    </div>
+                    <span class="hidden sm:inline-block bg-charcoal-900 text-white px-4 py-1.5 rounded-xl font-bold text-lg">1 &ndash; 3 of 7</span>
+                </header>
+
+                <!-- 3 Separate Visual Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto py-2">
+                    <!-- 1. ARBITRARINESS -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-crimson-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-crimson-600 text-white font-extrabold text-base mb-2">1. ARBITRARINESS</span>
+                            <p class="text-def text-charcoal-900 font-semibold mt-2">
+                                <strong class="text-crimson-700">Definition:</strong> There is <span class="underline decoration-crimson-500 decoration-2">no natural connection</span> between a word and its meaning.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-crimson-50 border border-crimson-200 rounded-xl p-4">
+                            <span class="text-xs uppercase font-extrabold text-crimson-700 block mb-1">Example</span>
+                            <p class="text-body text-charcoal-900">
+                                The same animal is called <strong>&ldquo;dog&rdquo;</strong> in English, <strong>&ldquo;chien&rdquo;</strong> in French, and <strong class="arabic-text">&ldquo;كلب&rdquo;</strong> in Arabic.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. PRODUCTIVITY -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-charcoal-900 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-charcoal-900 text-white font-extrabold text-base mb-2">2. PRODUCTIVITY</span>
+                            <p class="text-def text-charcoal-900 font-semibold mt-2">
+                                <strong class="text-charcoal-950">Definition:</strong> Humans can create and understand <span class="underline decoration-charcoal-900 decoration-2">unlimited new sentences</span>.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-slate-100 border border-slate-300 rounded-xl p-4">
+                            <span class="text-xs uppercase font-extrabold text-charcoal-700 block mb-1">Example</span>
+                            <p class="text-body text-charcoal-900">
+                                We can produce a sentence we have <strong>never heard before</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. DISPLACEMENT -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-amber-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-amber-600 text-white font-extrabold text-base mb-2">3. DISPLACEMENT</span>
+                            <p class="text-def text-charcoal-900 font-semibold mt-2">
+                                <strong class="text-amber-800">Definition:</strong> Humans can talk about things <span class="underline decoration-amber-500 decoration-2">beyond the present time and place</span>.
+                            </p>
+                        </div>
+                        <div class="mt-5 bg-amber-50 border border-amber-200 rounded-xl p-4">
+                            <span class="text-xs uppercase font-extrabold text-amber-800 block mb-1">Example</span>
+                            <p class="text-body text-charcoal-900">
+                                Talking about <strong>yesterday</strong>, <strong>tomorrow</strong>, or <strong>life on Mars</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 14: DUALITY OF PATTERNING AND CULTURAL TRANSMISSION
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-6 md:p-9 justify-between" data-title="Slide 14: Properties 4 & 5">
+                <header class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
+                    <div>
+                        <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 05 &bull; Properties 4 &amp; 5</span>
+                        <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Duality of Patterning &amp; Cultural Transmission</h2>
+                    </div>
+                    <span class="hidden sm:inline-block bg-charcoal-900 text-white px-4 py-1.5 rounded-xl font-bold text-lg">4 &ndash; 5 of 7</span>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-auto py-2">
+                    <!-- 4. DUALITY OF PATTERNING -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-crimson-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-lg bg-crimson-600 text-white font-extrabold text-lg mb-3">4. DUALITY OF PATTERNING</span>
+                            <p class="text-def text-charcoal-900 font-semibold mb-4">
+                                <strong class="text-crimson-700">Definition:</strong> Language works at two levels: meaningless sounds combine to form meaningful words.
+                            </p>
+                        </div>
+
+                        <!-- Visual Diagram: /c/ + /a/ + /t/ -> CAT -->
+                        <div class="bg-charcoal-900 text-white rounded-2xl p-5">
+                            <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-3">
+                                <span class="px-3.5 py-2 rounded-xl bg-charcoal-800 border border-white/20 font-mono text-2xl font-extrabold text-crimson-400">/c/</span>
+                                <span class="text-2xl font-black text-slate-400">+</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-charcoal-800 border border-white/20 font-mono text-2xl font-extrabold text-crimson-400">/a/</span>
+                                <span class="text-2xl font-black text-slate-400">+</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-charcoal-800 border border-white/20 font-mono text-2xl font-extrabold text-crimson-400">/t/</span>
+                                <span class="text-2xl font-black text-amber-400 mx-1">&rarr;</span>
+                                <span class="px-5 py-2 rounded-xl bg-crimson-600 text-white font-display text-2xl font-black tracking-wider shadow-md">CAT</span>
+                            </div>
+                            <p class="text-body text-slate-200 text-center">
+                                <strong class="text-amber-300">Example:</strong> /c/, /a/, and /t/ combine to form <strong>&ldquo;cat&rdquo;</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. CULTURAL TRANSMISSION -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-charcoal-900 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-lg bg-charcoal-900 text-white font-extrabold text-lg mb-3">5. CULTURAL TRANSMISSION</span>
+                            <p class="text-def text-charcoal-900 font-semibold mb-4">
+                                <strong class="text-charcoal-950">Definition:</strong> Language is learned and passed from one generation to another through social interaction.
+                            </p>
+                        </div>
+
+                        <!-- Social Environment Illustration + Example -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
+                            <div class="flex items-center justify-center gap-4 mb-3 text-charcoal-900">
+                                <div class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-users text-crimson-600"></i> Social Environment
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-amber-700 text-xl"></i>
+                                <div class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-child-reaching text-charcoal-900"></i> Child Acquires Language
+                                </div>
+                            </div>
+                            <p class="text-body text-charcoal-900">
+                                <strong class="text-amber-900">Example:</strong> A child raised in an English-speaking environment can acquire English, even if their parents speak Arabic.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 15: SEMANTICITY AND DISCRETENESS
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-6 md:p-9 justify-between" data-title="Slide 15: Properties 6 & 7">
+                <header class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
+                    <div>
+                        <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-700">Section 05 &bull; Properties 6 &amp; 7</span>
+                        <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Semanticity &amp; Discreteness</h2>
+                    </div>
+                    <span class="hidden sm:inline-block bg-charcoal-900 text-white px-4 py-1.5 rounded-xl font-bold text-lg">6 &ndash; 7 of 7</span>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-auto py-2">
+                    <!-- 6. SEMANTICITY -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-crimson-600 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-lg bg-crimson-600 text-white font-extrabold text-lg mb-3">6. SEMANTICITY</span>
+                            <p class="text-def text-charcoal-900 font-semibold mb-4">
+                                <strong class="text-crimson-700">Definition:</strong> Words and linguistic expressions carry meaning.
+                            </p>
+                        </div>
+
+                        <!-- Semanticity Illustration + Example -->
+                        <div class="bg-crimson-50 border border-crimson-200 rounded-2xl p-5">
+                            <div class="grid grid-cols-2 gap-3 mb-3">
+                                <div class="bg-white rounded-xl p-3 border border-crimson-200 text-center">
+                                    <i class="fa-solid fa-book text-2xl text-crimson-600 mb-1"></i>
+                                    <div class="font-extrabold text-lg text-charcoal-950">&ldquo;Book&rdquo; &rarr; Object</div>
+                                </div>
+                                <div class="bg-white rounded-xl p-3 border border-crimson-200 text-center">
+                                    <i class="fa-solid fa-person-running text-2xl text-charcoal-900 mb-1"></i>
+                                    <div class="font-extrabold text-lg text-charcoal-950">&ldquo;Run&rdquo; &rarr; Action</div>
+                                </div>
+                            </div>
+                            <p class="text-body text-charcoal-900">
+                                <strong class="text-crimson-800">Example:</strong> <strong>&ldquo;Book&rdquo;</strong> refers to an object, while <strong>&ldquo;run&rdquo;</strong> expresses an action.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 7. DISCRETENESS -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 border-t-8 border-t-charcoal-900 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-lg bg-charcoal-900 text-white font-extrabold text-lg mb-3">7. DISCRETENESS</span>
+                            <p class="text-def text-charcoal-900 font-semibold mb-4">
+                                <strong class="text-charcoal-950">Definition:</strong> Language consists of distinct units that can change meaning when replaced.
+                            </p>
+                        </div>
+
+                        <!-- Discreteness Sound Contrast Illustration + Example -->
+                        <div class="bg-charcoal-900 text-white rounded-2xl p-5">
+                            <div class="flex items-center justify-center gap-4 mb-3">
+                                <div class="px-5 py-2 rounded-xl bg-charcoal-800 border-2 border-crimson-500 text-2xl font-extrabold">
+                                    <span class="text-crimson-400 underline">/p/</span>at
+                                </div>
+                                <div class="flex flex-col items-center text-amber-400 font-extrabold text-sm">
+                                    <span>Replace unit</span>
+                                    <i class="fa-solid fa-right-left text-xl"></i>
+                                </div>
+                                <div class="px-5 py-2 rounded-xl bg-charcoal-800 border-2 border-amber-400 text-2xl font-extrabold">
+                                    <span class="text-amber-300 underline">/b/</span>at
+                                </div>
+                            </div>
+                            <p class="text-body text-slate-200">
+                                <strong class="text-amber-300">Example:</strong> Changing <strong>/p/</strong> in <strong>&ldquo;pat&rdquo;</strong> to <strong>/b/</strong> produces <strong>&ldquo;bat&rdquo;</strong>, a different word.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 16: SUMMARY OF THE SEVEN PROPERTIES
+                 ============================================================= -->
+            <section class="slide bg-slate-50 p-6 md:p-9 justify-between" data-title="Slide 16: Summary of Seven Properties">
+                <header class="flex items-center justify-between border-b-2 border-slate-200 pb-2.5">
+                    <div>
+                        <span class="text-sm font-extrabold uppercase tracking-widest text-crimson-700">Section 05 &bull; Complete Overview</span>
+                        <h2 class="font-display h2-slide font-extrabold text-charcoal-950">Summary of the Seven Properties</h2>
+                    </div>
+                </header>
+
+                <!-- Large Readable Summary Table -->
+                <div class="my-auto bg-white rounded-2xl border-2 border-charcoal-900 shadow-sm overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal-900 text-white text-xl md:text-2xl font-display font-extrabold">
+                                <th class="py-2.5 px-6 border-r border-white/20 w-4/12 text-crimson-400">Property</th>
+                                <th class="py-2.5 px-6 w-8/12 text-amber-300">Main Idea</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-lg md:text-xl lg:text-2xl">
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Arbitrariness</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">No natural link between form and meaning</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Productivity</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Creating new sentences</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Displacement</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Talking beyond the present</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Duality</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Sounds combine to form meaningful words</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Cultural Transmission</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Language is socially learned</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Semanticity</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Linguistic expressions carry meaning</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-6 font-extrabold text-charcoal-950 bg-slate-50 border-r border-slate-200">Discreteness</td>
+                                <td class="py-2 px-6 font-semibold text-charcoal-800">Distinct units can change meaning</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Highlighted Important Note -->
+                <div class="bg-crimson-700 text-white rounded-2xl p-4 md:p-5 flex items-center gap-4 shadow-md">
+                    <div class="w-12 h-12 rounded-xl bg-charcoal-950 text-amber-400 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <p class="text-lg md:text-xl lg:text-2xl leading-snug">
+                        <strong class="text-amber-300 uppercase tracking-wide">Important Note:</strong> These properties are not all exclusive to humans individually. However, their <strong>combination and complexity</strong> make human language particularly distinctive.
+                    </p>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SLIDE 17: CONCLUSION
+                 ============================================================= -->
+            <section class="slide bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-[#320d16] text-white p-8 md:p-12 justify-between" data-title="Slide 17: Conclusion">
+                <header class="border-b border-white/15 pb-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-sm md:text-base font-extrabold uppercase tracking-widest text-crimson-400">Section 06 &bull; Synthesis &amp; Closing</span>
+                        <h2 class="font-display h2-slide font-extrabold text-white">Understanding Human Language</h2>
+                    </div>
+                    <span class="hidden sm:inline-block px-4 py-1.5 rounded-xl bg-white/10 text-amber-300 font-bold text-lg">Conclusion</span>
+                </header>
+
+                <!-- Three Short Concluding Ideas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto py-2">
+                    <div class="bg-white/10 border-t-8 border-crimson-500 rounded-2xl p-6 flex flex-col justify-center">
+                        <span class="text-crimson-400 font-display font-black text-3xl mb-2">01</span>
+                        <p class="text-def font-bold text-white">
+                            Language is an organized system of symbols and rules.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 border-t-8 border-amber-500 rounded-2xl p-6 flex flex-col justify-center">
+                        <span class="text-amber-400 font-display font-black text-3xl mb-2">02</span>
+                        <p class="text-def font-bold text-white">
+                            Linguists have defined language from different theoretical perspectives.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 border-t-8 border-crimson-500 rounded-2xl p-6 flex flex-col justify-center">
+                        <span class="text-crimson-400 font-display font-black text-3xl mb-2">03</span>
+                        <p class="text-def font-bold text-white">
+                            The combination of its defining properties makes human language particularly distinctive.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Closing Banner: THANK YOU FOR YOUR ATTENTION + Discussion Invitation -->
+                <div class="bg-crimson-700 border-2 border-crimson-500 rounded-2xl p-6 md:p-7 text-center shadow-xl">
+                    <h3 class="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-wide text-white uppercase mb-2">
+                        THANK YOU FOR YOUR ATTENTION
+                    </h3>
+                    <p class="text-body text-crimson-100 font-semibold">
+                        <i class="fa-solid fa-comments text-amber-300 mr-2"></i>
+                        Questions, comments, and academic discussion are warmly welcomed.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- =================================================================
+             PROJECTOR PRESENTATION CONTROL BAR
+             ================================================================= -->
+        <nav class="w-full max-w-[1740px] h-16 mt-2 px-4 bg-charcoal-900 border border-white/15 rounded-2xl flex items-center justify-between gap-4 text-white shadow-xl" aria-label="Slide Navigation">
+            
+            <!-- Left: Section Jump Menu & Active Slide Title -->
+            <div class="flex items-center gap-3 relative">
+                <button type="button" id="menu-toggle-btn" onclick="toggleSlideMenu()" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-crimson-700 text-white font-bold text-base md:text-lg transition cursor-pointer border border-white/10">
+                    <i class="fa-solid fa-bars text-crimson-400"></i>
+                    <span class="hidden sm:inline">Slides</span>
+                </button>
+                <span id="current-slide-label" class="hidden md:inline-block text-slate-200 font-bold text-base lg:text-lg truncate max-w-xs lg:max-w-md">
+                    Slide 1: Cover Page
+                </span>
+
+                <!-- Section Drawer Popover -->
+                <div id="slide-menu-popover" class="hidden absolute bottom-16 left-0 w-80 sm:w-96 bg-charcoal-900 border-2 border-crimson-600/60 rounded-2xl shadow-2xl p-3 z-50">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-crimson-400 px-3 py-2 border-b border-white/10 mb-1">
+                        Jump to Slide (1 – 17)
+                    </div>
+                    <div id="slide-menu-list" class="max-h-72 overflow-y-auto space-y-1"></div>
+                </div>
+            </div>
+
+            <!-- Center: Visual Progress Bar & Slide Counter -->
+            <div class="flex items-center gap-4 flex-1 max-w-md justify-center">
+                <div class="hidden sm:block flex-1 h-3 bg-charcoal-800 rounded-full overflow-hidden border border-white/10">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-crimson-600 to-amber-500 transition-all duration-300" style="width: 5.88%;"></div>
+                </div>
+                <div class="px-4 py-1.5 rounded-xl bg-charcoal-800 border border-white/15 font-extrabold text-lg md:text-xl text-amber-300 shrink-0">
+                    <span id="slide-counter">1 / 17</span>
+                </div>
+            </div>
+
+            <!-- Right: Prominent Previous / Next Buttons -->
+            <div class="flex items-center gap-3">
+                <button type="button" id="prev-btn" onclick="prevSlide()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 disabled:opacity-35 disabled:pointer-events-none text-white font-extrabold text-base md:text-lg transition cursor-pointer border border-white/15" aria-label="Previous Slide">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Previous</span>
+                </button>
+                <button type="button" id="next-btn" onclick="nextSlide()" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 disabled:opacity-35 disabled:pointer-events-none text-white font-extrabold text-base md:text-lg shadow-md transition cursor-pointer" aria-label="Next Slide">
+                    <span>Next</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        const counterEl = document.getElementById('slide-counter');
+        const labelEl = document.getElementById('current-slide-label');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBarFill = document.getElementById('progress-bar-fill');
+        const menuPopover = document.getElementById('slide-menu-popover');
+        const menuList = document.getElementById('slide-menu-list');
+
+        // Build Slide Index Menu
+        function initNavigationUI() {
+            menuList.innerHTML = '';
+            slides.forEach((slide, idx) => {
+                const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'w-full text-left px-3 py-2 rounded-xl text-base font-bold transition flex items-center gap-3 cursor-pointer ' +
+                    (idx === 0 ? 'bg-crimson-600 text-white' : 'text-slate-200 hover:bg-white/10');
+                item.innerHTML = `<span class="truncate">${title}</span>`;
+                item.onclick = () => {
+                    goToSlide(idx);
+                    menuPopover.classList.add('hidden');
+                };
+                menuList.appendChild(item);
+            });
+        }
+
+        function updateUI() {
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('active', 'prev-exit');
+                if (idx === currentIndex) {
+                    slide.classList.add('active');
+                } else if (idx < currentIndex) {
+                    slide.classList.add('prev-exit');
+                }
+            });
+
+            counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+            labelEl.textContent = slides[currentIndex].getAttribute('data-title') || '';
+
+            const pct = ((currentIndex + 1) / totalSlides) * 100;
+            progressBarFill.style.width = `${pct}%`;
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalSlides - 1;
+
+            Array.from(menuList.children).forEach((item, idx) => {
+                if (idx === currentIndex) {
+                    item.className = 'w-full text-left px-3 py-2 rounded-xl text-base font-extrabold transition flex items-center gap-3 bg-crimson-600 text-white cursor-pointer';
+                } else {
+                    item.className = 'w-full text-left px-3 py-2 rounded-xl text-base font-bold transition flex items-center gap-3 text-slate-200 hover:bg-white/10 cursor-pointer';
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentIndex = index;
+                updateUI();
+            }
+        }
+
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateUI();
+            }
+        }
+
+        function toggleSlideMenu() {
+            menuPopover.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const toggleBtn = document.getElementById('menu-toggle-btn');
+            if (!menuPopover.contains(e.target) && !toggleBtn.contains(e.target)) {
+                menuPopover.classList.add('hidden');
+            }
+        });
+
+        // Keyboard Navigation (Left / Right Arrow Keys)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                if (e.key === ' ' && document.activeElement.tagName === 'BUTTON') return;
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides - 1);
+            }
+        });
+
+        // Touch Swipe Support
+        let touchStartX = 0;
+        const slideFrame = document.getElementById('slide-frame');
+        slideFrame.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slideFrame.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        window.onload = function () {
+            initNavigationUI();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
